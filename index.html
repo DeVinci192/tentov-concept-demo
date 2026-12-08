@@ -1,0 +1,1019 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Промышленные термоматы для прогрева бетона, оттаивания грунта и зимнего строительства от завода-изготовителя Тентовъ."
+    />
+    <title>Тентовъ: завод термоматов для зимнего строительства</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- Шапка с быстрым переходом к каталогу, ценам и калькулятору (п. 3 ТЗ) -->
+    <header class="topbar">
+      <div class="container topbar__inner">
+        <a href="#hero" class="brand" aria-label="Тентовъ, завод термоматов">
+          <span class="brand__logo-wrap">
+            <svg class="brand__logo-svg" viewBox="0 0 138 32" fill="none" aria-hidden="true">
+              <path d="M6 10.5 Q 68 -1.5 130 10.5 Q 68 3.5 6 10.5 Z" fill="#F5C400" />
+              <text
+                x="4"
+                y="28"
+                fill="#0E1E3A"
+                font-family="Golos Text, sans-serif"
+                font-size="21.5"
+                font-weight="700"
+                letter-spacing="0.4"
+              >
+                ТЕНТОВЪ
+              </text>
+            </svg>
+            <span class="brand__sub">завод термоматов</span>
+          </span>
+        </a>
+
+        <nav class="nav" id="main-nav" aria-label="Основная навигация">
+          <a href="#technology" class="nav__link">Технология</a>
+          <a href="#applications" class="nav__link">Сферы применения</a>
+          <a href="https://devinci192.github.io/tentov-calculator-demo/" target="_blank" rel="noopener" class="nav__link">
+            Каталог и цены
+          </a>
+          <a
+            href="https://devinci192.github.io/tentov-calculator-demo/"
+            target="_blank"
+            rel="noopener"
+            class="nav__link nav__link--calc"
+          >
+            Калькулятор
+            <span class="nav__badge">расчёт</span>
+          </a>
+          <a href="#production" class="nav__link" data-open-modal="production">Производство</a>
+        </nav>
+
+        <div class="topbar__actions">
+          <a href="tel:+78124567700" class="topbar__phone">+7 (812) 456-77-00</a>
+          <button type="button" class="btn btn--navy btn--compact" data-open-modal="engineer">
+            Запросить расчёт
+          </button>
+          <button
+            type="button"
+            class="menu-toggle"
+            id="menu-toggle"
+            aria-expanded="false"
+            aria-controls="main-nav"
+            aria-label="Открыть меню"
+          >
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M3 5H17M3 10H17M3 15H17" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- ЭКРАН №1. Главный имиджевый экран (строго по ТЗ) -->
+      <section class="hero" id="hero" aria-labelledby="hero-title">
+        <div class="container hero__grid">
+          <div class="hero__content">
+            <div class="section-index">
+              <span class="section-index__num">/ 01</span>
+              <span class="section-index__line" aria-hidden="true"></span>
+              <span>решения от завода-изготовителя</span>
+            </div>
+
+            <h1 class="heading-display" id="hero-title">
+              Стройте зимой.
+              <span class="heading-display__muted">Не останавливайте производство.</span>
+            </h1>
+
+            <p class="hero__lead">
+              Профессиональные решения для прогрева бетона, оттаивания грунта и зимнего строительства от завода-изготовителя.
+            </p>
+
+            <div class="hero__actions">
+              <button type="button" class="btn btn--primary" data-open-modal="solution">
+                <span>Подобрать решение под объект</span>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 8H12.5M12.5 8L8.75 4.25M12.5 8L8.75 11.75" stroke="currentColor" stroke-width="1.7" />
+                </svg>
+              </button>
+              <button type="button" class="btn btn--outline" data-open-modal="price">
+                Получить оптовый прайс
+              </button>
+            </div>
+          </div>
+
+          <!-- Архитектурный медиа-фрейм с фотографией термомата без люверсов на зимней плите -->
+          <div class="hero-frame" aria-label="Промышленный термомат Тентовъ на монолитной плите">
+            <div class="hero-frame__header">
+              <span class="hero-frame__tag">
+                <span class="hero-frame__marker" aria-hidden="true">+</span>
+                <span>Зимнее бетонирование на объекте</span>
+              </span>
+              <span>СПб / завод Тентовъ</span>
+            </div>
+
+            <div class="hero-frame__stage">
+              <img
+                class="hero-frame__photo"
+                src="./assets/hero-mat.jpg"
+                alt="Промышленный термомат Тентовъ в бесшовной ПВХ-оболочке без люверсов с питающим кабелем на бетонной плите"
+                width="640"
+                height="582"
+              />
+              <div class="hero-frame__reticle" aria-hidden="true">
+                <span class="hero-frame__cross hero-frame__cross--tl">+</span>
+                <span class="hero-frame__cross hero-frame__cross--tr">+</span>
+                <span class="hero-frame__cross hero-frame__cross--bl">+</span>
+                <span class="hero-frame__cross hero-frame__cross--br">+</span>
+              </div>
+            </div>
+
+            <div class="hero-frame__footer">
+              <span class="hero-frame__slot-note">Герметичная ПВХ-оболочка со сварным швом (без люверсов)</span>
+              <span class="mono">220 В / IP54</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Инженерная полоса 6 преимуществ из ТЗ (Экран №1) -->
+        <div class="advantages-band" aria-label="Ключевые преимущества завода Тентовъ">
+          <div class="container advantages-band__grid">
+            <div class="advantage-item">
+              <div class="advantage-item__top">
+                <span>01</span>
+                <span class="advantage-item__cross" aria-hidden="true">+</span>
+              </div>
+              <p class="advantage-item__title">Собственное производство</p>
+            </div>
+
+            <div class="advantage-item">
+              <div class="advantage-item__top">
+                <span>02</span>
+                <span class="advantage-item__cross" aria-hidden="true">+</span>
+              </div>
+              <p class="advantage-item__title">Сокращение технологических простоев</p>
+            </div>
+
+            <div class="advantage-item">
+              <div class="advantage-item__top">
+                <span>03</span>
+                <span class="advantage-item__cross" aria-hidden="true">+</span>
+              </div>
+              <p class="advantage-item__title">Ускорение набора прочности бетона</p>
+            </div>
+
+            <div class="advantage-item">
+              <div class="advantage-item__top">
+                <span>04</span>
+                <span class="advantage-item__cross" aria-hidden="true">+</span>
+              </div>
+              <p class="advantage-item__title">Продажа и аренда</p>
+            </div>
+
+            <div class="advantage-item">
+              <div class="advantage-item__top">
+                <span>05</span>
+                <span class="advantage-item__cross" aria-hidden="true">+</span>
+              </div>
+              <p class="advantage-item__title">Гарантия 12 месяцев</p>
+            </div>
+
+            <div class="advantage-item">
+              <div class="advantage-item__top">
+                <span>06</span>
+                <span class="advantage-item__cross" aria-hidden="true">+</span>
+              </div>
+              <p class="advantage-item__title">Инженерная поддержка</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ЭКРАН №2. Сущность технологии электропрогрева (Контрастный тёмно-синий блок + послойная схема) -->
+      <section class="tech-section" id="technology" aria-labelledby="tech-title">
+        <div class="container">
+          <div class="tech-header">
+            <div class="tech-header__copy">
+              <div class="section-index section-index--on-navy">
+                <span class="section-index__num">/ 02</span>
+                <span class="section-index__line" aria-hidden="true"></span>
+                <span>сущность технологии электропрогрева</span>
+              </div>
+
+              <h2 class="heading-section heading-section--on-navy" id="tech-title">
+                Как работают термоматы?
+              </h2>
+
+              <p class="tech-header__desc">
+                Нагревательный контур внутри изделия преобразует электрическую энергию в распределённое тепло, а верхний теплоизолирующий экран отсекает холодный воздух и направляет поток вглубь материала.
+              </p>
+            </div>
+
+            <div class="mode-switch" role="group" aria-label="Выбор прогреваемой среды на схеме">
+              <button
+                type="button"
+                class="mode-switch__btn"
+                data-surface-mode="concrete"
+                aria-pressed="true"
+              >
+                Прогрев бетона
+              </button>
+              <button
+                type="button"
+                class="mode-switch__btn"
+                data-surface-mode="soil"
+                aria-pressed="false"
+              >
+                Оттаивание грунта
+              </button>
+            </div>
+          </div>
+
+          <div class="tech-grid">
+            <!-- Левая часть: Интерактивная послойная схема (Cross-section / Exploded layers) -->
+            <div class="schematic-card">
+              <div class="schematic-card__bar">
+                <span>Поперечный разрез конструкции</span>
+                <span class="schematic-card__mode-label" id="schematic-mode-badge">
+                  Режим: прогрев монолитного бетона
+                </span>
+              </div>
+
+              <svg
+                class="schematic-svg"
+                viewBox="0 0 740 370"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                role="img"
+                aria-label="Послойная схема термомата и направленной передачи тепла в глубину материала"
+              >
+                <defs>
+                  <pattern id="techGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+                    <path d="M 28 0 L 0 0 0 28" fill="none" stroke="rgba(244,247,251,0.04)" stroke-width="1" />
+                  </pattern>
+                  <linearGradient id="heatDepth" x1="250" y1="196" x2="250" y2="344" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#F5C400" stop-opacity="0.34" />
+                    <stop offset="55%" stop-color="#F5C400" stop-opacity="0.12" />
+                    <stop offset="100%" stop-color="#F5C400" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+
+                <rect width="740" height="370" fill="url(#techGrid)" />
+
+                <!-- Реперные перекрестия -->
+                <g stroke="rgba(244,247,251,0.24)" stroke-width="1">
+                  <path d="M20 22H30M25 17V27" />
+                  <path d="M710 22H720M715 17V27" />
+                </g>
+
+                <!-- Зона холодного воздуха сверху (теплопотери отсечены) -->
+                <text x="44" y="34" fill="#9EB0C8" font-family="JetBrains Mono, monospace" font-size="11">
+                  Холодная внешняя среда (потери тепла вверх заблокированы изолятором)
+                </text>
+
+                <!-- СЛОЙ 01: Внешняя защитная оболочка ПВХ без люверсов -->
+                <rect
+                  x="44"
+                  y="54"
+                  width="416"
+                  height="30"
+                  rx="3"
+                  fill="#1D3660"
+                  stroke="#8EA8D1"
+                  stroke-width="1.3"
+                />
+                <text x="60" y="73" fill="#F4F7FB" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">
+                  01 / Оболочка ПВХ (сварной контур без люверсов)
+                </text>
+                <line x1="460" y1="69" x2="494" y2="69" stroke="rgba(244,247,251,0.4)" stroke-width="1" />
+                <text x="504" y="73" fill="#9EB0C8" font-family="Golos Text, sans-serif" font-size="12">
+                  Влагозащита и стойкость к износу
+                </text>
+
+                <!-- СЛОЙ 02: Теплоизолирующий отражающий экран -->
+                <rect
+                  x="44"
+                  y="96"
+                  width="416"
+                  height="34"
+                  rx="3"
+                  fill="#15294B"
+                  stroke="rgba(244,247,251,0.34)"
+                  stroke-width="1.2"
+                />
+                <line
+                  x1="56"
+                  y1="113"
+                  x2="448"
+                  y2="113"
+                  stroke="rgba(244,247,251,0.22)"
+                  stroke-width="1"
+                  stroke-dasharray="6 4"
+                />
+                <text x="60" y="117" fill="#F4F7FB" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">
+                  02 / Теплоизолирующий отражающий слой
+                </text>
+                <line x1="460" y1="113" x2="494" y2="113" stroke="rgba(244,247,251,0.4)" stroke-width="1" />
+                <text x="504" y="117" fill="#9EB0C8" font-family="Golos Text, sans-serif" font-size="12">
+                  Направляет тепловой поток вниз
+                </text>
+
+                <!-- СЛОЙ 03: Инфракрасный нагревательный элемент 220 В -->
+                <rect
+                  x="44"
+                  y="142"
+                  width="416"
+                  height="32"
+                  rx="3"
+                  fill="rgba(245,196,0,0.16)"
+                  stroke="#F5C400"
+                  stroke-width="1.6"
+                />
+                <path
+                  d="M62 158 Q 82 149, 102 158 T 142 158 T 182 158 T 222 158 T 262 158 T 302 158 T 342 158 T 382 158 T 422 158"
+                  stroke="#F5C400"
+                  stroke-width="1.5"
+                  opacity="0.5"
+                  fill="none"
+                />
+                <rect x="56" y="148" width="322" height="20" rx="2" fill="#0E1E3A" opacity="0.88" />
+                <text x="62" y="162" fill="#F5C400" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">
+                  03 / ИК-нагревательный слой (питание 220 В)
+                </text>
+                <line x1="460" y1="158" x2="494" y2="158" stroke="#F5C400" stroke-width="1" />
+                <text x="504" y="162" fill="#F4F7FB" font-family="Golos Text, sans-serif" font-size="12" font-weight="500">
+                  Равномерная генерация тепла
+                </text>
+
+                <!-- СЛОЙ 04: Прогреваемый массив (Бетон или Мёрзлый грунт) -->
+                <rect
+                  id="schematic-slab-rect"
+                  x="44"
+                  y="196"
+                  width="652"
+                  height="148"
+                  rx="4"
+                  fill="#24344D"
+                  stroke="#6E84A3"
+                  stroke-width="1.4"
+                />
+                <!-- Тепловой фронт в глубину материала -->
+                <rect x="46" y="198" width="412" height="144" fill="url(#heatDepth)" />
+
+                <!-- Изотермические дуги распространения тепла -->
+                <path
+                  d="M72 198 C 140 250, 364 250, 432 198"
+                  stroke="#F5C400"
+                  stroke-width="1.2"
+                  stroke-dasharray="5 4"
+                  opacity="0.7"
+                />
+                <path
+                  d="M58 198 C 134 298, 370 298, 446 198"
+                  stroke="#F5C400"
+                  stroke-width="1"
+                  stroke-dasharray="5 5"
+                  opacity="0.42"
+                />
+
+                <!-- Направленные векторы передачи тепла от слоя 03 в глубину массива -->
+                <g class="heat-arrow" stroke="#F5C400" stroke-width="1.8">
+                  <path d="M104 178V242M104 242L98 235M104 242L110 235" />
+                  <path d="M204 178V258M204 258L198 251M204 258L210 251" />
+                  <path d="M304 178V258M304 258L298 251M304 258L310 251" />
+                  <path d="M400 178V242M400 242L394 235M400 242L406 235" />
+                </g>
+                <g class="heat-arrow heat-arrow--delay" stroke="#F5C400" stroke-width="1.5" opacity="0.75">
+                  <path d="M154 186V278M154 278L149 272M154 278L159 272" />
+                  <path d="M254 186V288M254 288L249 282M254 288L259 282" />
+                  <path d="M352 186V278M352 278L347 272M352 278L357 272" />
+                </g>
+
+                <!-- Подписи внутри прогреваемой среды -->
+                <text
+                  id="schematic-target-title"
+                  x="478"
+                  y="236"
+                  fill="#F4F7FB"
+                  font-family="Golos Text, sans-serif"
+                  font-size="14"
+                  font-weight="700"
+                >
+                  Монолитный бетон
+                </text>
+                <text
+                  id="schematic-target-sub"
+                  x="478"
+                  y="258"
+                  fill="#9EB0C8"
+                  font-family="Golos Text, sans-serif"
+                  font-size="12"
+                >
+                  Равномерный набор прочности
+                </text>
+                <text
+                  id="schematic-target-sub2"
+                  x="478"
+                  y="275"
+                  fill="#9EB0C8"
+                  font-family="Golos Text, sans-serif"
+                  font-size="12"
+                >
+                  по всему сечению конструкции
+                </text>
+
+                <!-- Шкала глубины -->
+                <line x1="68" y1="322" x2="436" y2="322" stroke="rgba(244,247,251,0.3)" stroke-width="1" />
+                <text
+                  id="schematic-depth-label"
+                  x="68"
+                  y="313"
+                  fill="#F5C400"
+                  font-family="JetBrains Mono, monospace"
+                  font-size="10.8"
+                  font-weight="600"
+                >
+                  Прогрев в глубину плиты (от 200 до 400 мм)
+                </text>
+              </svg>
+
+              <div class="schematic-legend">
+                <div class="legend-step">
+                  <span class="legend-step__num">Шаг 01</span>
+                  <p class="legend-step__text">Подача питания 220 В на нагревательный слой по всей площади мата.</p>
+                </div>
+                <div class="legend-step">
+                  <span class="legend-step__num">Шаг 02</span>
+                  <p class="legend-step__text">Отсечение теплопотерь вверх за счёт встроенного теплоизолятора.</p>
+                </div>
+                <div class="legend-step">
+                  <span class="legend-step__num">Шаг 03</span>
+                  <p class="legend-step__text">Прямая теплопередача от поверхности в толщу бетона или грунта.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Правая часть: Формула 1 кВт·ч ≈ 860 ккал + инженерные тезисы -->
+            <aside class="facts-panel" aria-label="Энергетическая эффективность термоматов">
+              <div class="energy-formula">
+                <p class="energy-formula__caption">Физика теплопередачи</p>
+                <p class="energy-formula__eq">
+                  <span>1 кВт·ч</span>
+                  <span class="energy-formula__accent">≈ 860 ккал</span>
+                </p>
+                <p class="energy-formula__note">
+                  1 кВт·ч электрической энергии соответствует приблизительно 860 ккал тепловой энергии, направляемой непосредственно в рабочую зону прогрева.
+                </p>
+              </div>
+
+              <div class="fact-list">
+                <div class="fact-row">
+                  <h3 class="fact-row__title">Подключение к сети 220 В</h3>
+                  <p class="fact-row__desc">
+                    Работа без понижающих трансформаторов и трудоёмкой укладки одноразового греющего провода.
+                  </p>
+                </div>
+
+                <div class="fact-row">
+                  <h3 class="fact-row__title">Многократная оборачиваемость</h3>
+                  <p class="fact-row__desc">
+                    После завершения цикла прогрева термоматы сворачиваются и переносятся на следующую захватку.
+                  </p>
+                </div>
+
+                <div class="fact-row">
+                  <h3 class="fact-row__title" id="mode-fact-title">Безопасный режим гидратации бетона</h3>
+                  <p class="fact-row__desc" id="mode-fact-desc">
+                    Мягкий поверхностный нагрев исключает локальное закипание влаги и температурные трещины в конструкции.
+                  </p>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ЭКРАН №3. Сферы применения термоматов (Светлый архитектурный блок в стиле ASC / 03) -->
+      <section class="apps-section" id="applications" aria-labelledby="apps-title">
+        <div class="container">
+          <div class="apps-layout">
+            <!-- Левая закреплённая колонка: Заголовок + Фильтр + Кнопка по ТЗ -->
+            <div class="apps-sidebar">
+              <div class="section-index">
+                <span class="section-index__num">/ 03</span>
+                <span class="section-index__line" aria-hidden="true"></span>
+                <span>сферы применения</span>
+              </div>
+
+              <h2 class="heading-section" id="apps-title">
+                Одна технология:
+                <span class="heading-section__muted">множество строительных задач.</span>
+              </h2>
+
+              <p class="apps-sidebar__desc">
+                Оборудование применяется на всех этапах зимнего строительства: от подготовки промёрзшего основания до ускоренного набора прочности монолита и изделий ЖБИ.
+              </p>
+
+              <div class="filter-group" role="group" aria-label="Фильтр сфер применения">
+                <button
+                  type="button"
+                  class="filter-chip"
+                  data-filter-group="all"
+                  aria-pressed="true"
+                >
+                  Все задачи (10)
+                </button>
+                <button
+                  type="button"
+                  class="filter-chip"
+                  data-filter-group="monolith"
+                  aria-pressed="false"
+                >
+                  Монолит и конструкции (7)
+                </button>
+                <button
+                  type="button"
+                  class="filter-chip"
+                  data-filter-group="ground-jbi"
+                  aria-pressed="false"
+                >
+                  ЖБИ, грунт и трубы (3)
+                </button>
+              </div>
+
+              <div class="apps-sidebar__cta">
+                <button type="button" class="btn btn--primary" data-open-modal="task">
+                  <span>Подобрать термоматы под мою задачу</span>
+                </button>
+                <p class="apps-sidebar__seo-note">
+                  Архитектура карточек подготовлена под переход на отдельные SEO-страницы по каждому направлению.
+                </p>
+              </div>
+            </div>
+
+            <!-- Правая колонка: Модульная сетка 10 направлений из ТЗ -->
+            <div class="apps-grid">
+              <!-- 01 -->
+              <article class="app-card" data-app-group="monolith">
+                <div class="app-card__top">
+                  <span>01</span>
+                  <span class="app-card__plus" aria-hidden="true">+</span>
+                </div>
+                <div class="app-card__body">
+                  <h3 class="app-card__title">Прогрев бетона</h3>
+                  <p class="app-card__desc">
+                    Поддержание требуемой температуры гидратации свежеуложенного бетона на открытых площадках зимой.
+                  </p>
+                </div>
+                <div class="app-card__visual">
+                  <button
+                    type="button"
+                    class="app-card__link"
+                    data-open-modal="seo"
+                    data-task-name="Прогрев бетона"
+                    data-seo-slug="/progrev-betona/"
+                    aria-label="Перейти к подбору: Прогрев бетона"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M4 12L12 4M12 4H5.5M12 4V10.5" stroke="currentColor" stroke-width="1.6" />
+                    </svg>
+                  </button>
+                  <div class="photo-slot">
+                    <img
+                      class="photo-slot__img"
+                      src="./assets/app-01-concrete.jpg"
+                      alt="Монолитная бетонная плита с арматурным каркасом на зимней стройке"
+                      loading="lazy"
+                    />
+                    <span class="photo-slot__slug">/progrev-betona/</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 02 -->
+              <article class="app-card" data-app-group="ground-jbi">
+                <div class="app-card__top">
+                  <span>02</span>
+                  <span class="app-card__plus" aria-hidden="true">+</span>
+                </div>
+                <div class="app-card__body">
+                  <h3 class="app-card__title">Оттаивание мёрзлого грунта</h3>
+                  <p class="app-card__desc">
+                    Размораживание почвы перед разработкой траншей, котлованов и ремонтом подземных сетей.
+                  </p>
+                </div>
+                <div class="app-card__visual">
+                  <button
+                    type="button"
+                    class="app-card__link"
+                    data-open-modal="seo"
+                    data-task-name="Оттаивание мёрзлого грунта"
+                    data-seo-slug="/ottaivanie-grunta/"
+                    aria-label="Перейти к подбору: Оттаивание мёрзлого грунта"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M4 12L12 4M12 4H5.5M12 4V10.5" stroke="currentColor" stroke-width="1.6" />
+                    </svg>
+                  </button>
+                  <div class="photo-slot">
+                    <img
+                      class="photo-slot__img"
+                      src="./assets/app-02-soil.jpg"
+                      alt="Промёрзший грунт под снегом перед началом земляных работ"
+                      loading="lazy"
+                    />
+                    <span class="photo-slot__slug">/ottaivanie-grunta/</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 03 -->
+              <article class="app-card" data-app-group="monolith">
+                <div class="app-card__top">
+                  <span>03</span>
+                  <span class="app-card__plus" aria-hidden="true">+</span>
+                </div>
+                <div class="app-card__body">
+                  <h3 class="app-card__title">Прогрев фундаментов</h3>
+                  <p class="app-card__desc">
+                    Равномерный обогрев плитных, ленточных и ростверковых фундаментов после зимней заливки.
+                  </p>
+                </div>
+                <div class="app-card__visual">
+                  <button
+                    type="button"
+                    class="app-card__link"
+                    data-open-modal="seo"
+                    data-task-name="Прогрев фундаментов"
+                    data-seo-slug="/progrev-fundamentov/"
+                    aria-label="Перейти к подбору: Прогрев фундаментов"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M4 12L12 4M12 4H5.5M12 4V10.5" stroke="currentColor" stroke-width="1.6" />
+                    </svg>
+                  </button>
+                  <div class="photo-slot">
+                    <img
+                      class="photo-slot__img"
+                      src="./assets/app-03-foundation.jpg"
+                      alt="Ленточный бетонный фундамент в зимних условиях"
+                      loading="lazy"
+                    />
+                    <span class="photo-slot__slug">/progrev-fundamentov/</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 04 -->
+              <article class="app-card" data-app-group="monolith">
+                <div class="app-card__top">
+                  <span>04</span>
+                  <span class="app-card__plus" aria-hidden="true">+</span>
+                </div>
+                <div class="app-card__body">
+                  <h3 class="app-card__title">Прогрев бетонных стяжек</h3>
+                  <p class="app-card__desc">
+                    Бережный прогрев промышленных полов и тонких стяжек без пересушивания и растрескивания поверхности.
+                  </p>
+                </div>
+                <div class="app-card__visual">
+                  <button
+                    type="button"
+                    class="app-card__link"
+                    data-open-modal="seo"
+                    data-task-name="Прогрев бетонных стяжек"
+                    data-seo-slug="/progrev-styazhek/"
+                    aria-label="Перейти к подбору: Прогрев бетонных стяжек"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M4 12L12 4M12 4H5.5M12 4V10.5" stroke="currentColor" stroke-width="1.6" />
+                    </svg>
+                  </button>
+                  <div class="photo-slot">
+                    <img
+                      class="photo-slot__img"
+                      src="./assets/app-04-screed.jpg"
+                      alt="Прогрев бетонной стяжки термоматами на строящемся объекте"
+                      loading="lazy"
+                    />
+                    <span class="photo-slot__slug">/progrev-styazhek/</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 05 -->
+              <article class="app-card" data-app-group="monolith">
+                <div class="app-card__top">
+                  <span>05</span>
+                  <span class="app-card__plus" aria-hidden="true">+</span>
+                </div>
+                <div class="app-card__body">
+                  <h3 class="app-card__title">Прогрев колонн</h3>
+                  <p class="app-card__desc">
+                    Оборачивание вертикальных несущих конструкций гибкими термоматами для равномерного набора прочности.
+                  </p>
+                </div>
+                <div class="app-card__visual">
+                  <button
+                    type="button"
+                    class="app-card__link"
+                    data-open-modal="seo"
+                    data-task-name="Прогрев колонн"
+                    data-seo-slug="/progrev-kolonn/"
+                    aria-label="Перейти к подбору: Прогрев колонн"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M4 12L12 4M12 4H5.5M12 4V10.5" stroke="currentColor" stroke-width="1.6" />
+                    </svg>
+                  </button>
+                  <div class="photo-slot">
+                    <img
+                      class="photo-slot__img"
+                      src="./assets/app-05-columns.jpg"
+                      alt="Арматурные выпуски колонн и монолитная конструкция зимой"
+                      loading="lazy"
+                    />
+                    <span class="photo-slot__slug">/progrev-kolonn/</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 06 -->
+              <article class="app-card" data-app-group="monolith">
+                <div class="app-card__top">
+                  <span>06</span>
+                  <span class="app-card__plus" aria-hidden="true">+</span>
+                </div>
+                <div class="app-card__body">
+                  <h3 class="app-card__title">Прогрев опалубки</h3>
+                  <p class="app-card__desc">
+                    Размещение термоматов поверх щитов опалубки для ускорения распалубки и оборота оснастки на стройке.
+                  </p>
+                </div>
+                <div class="app-card__visual">
+                  <button
+                    type="button"
+                    class="app-card__link"
+                    data-open-modal="seo"
+                    data-task-name="Прогрев опалубки"
+                    data-seo-slug="/progrev-opalubki/"
+                    aria-label="Перейти к подбору: Прогрев опалубки"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M4 12L12 4M12 4H5.5M12 4V10.5" stroke="currentColor" stroke-width="1.6" />
+                    </svg>
+                  </button>
+                  <div class="photo-slot">
+                    <img
+                      class="photo-slot__img"
+                      src="./assets/app-06-formwork.jpg"
+                      alt="Щитовая опалубка на зимней строительной площадке"
+                      loading="lazy"
+                    />
+                    <span class="photo-slot__slug">/progrev-opalubki/</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 07 -->
+              <article class="app-card" data-app-group="ground-jbi">
+                <div class="app-card__top">
+                  <span>07</span>
+                  <span class="app-card__plus" aria-hidden="true">+</span>
+                </div>
+                <div class="app-card__body">
+                  <h3 class="app-card__title">Производство ЖБИ</h3>
+                  <p class="app-card__desc">
+                    Термообработка железобетонных изделий на полигонах и в неотапливаемых цехах вместо пропарочных камер.
+                  </p>
+                </div>
+                <div class="app-card__visual">
+                  <button
+                    type="button"
+                    class="app-card__link"
+                    data-open-modal="seo"
+                    data-task-name="Производство ЖБИ"
+                    data-seo-slug="/proizvodstvo-zhbi/"
+                    aria-label="Перейти к подбору: Производство ЖБИ"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M4 12L12 4M12 4H5.5M12 4V10.5" stroke="currentColor" stroke-width="1.6" />
+                    </svg>
+                  </button>
+                  <div class="photo-slot">
+                    <img
+                      class="photo-slot__img"
+                      src="./assets/app-07-jbi.jpg"
+                      alt="Железобетонные многопустотные плиты ЖБИ"
+                      loading="lazy"
+                    />
+                    <span class="photo-slot__slug">/proizvodstvo-zhbi/</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 08 -->
+              <article class="app-card" data-app-group="monolith">
+                <div class="app-card__top">
+                  <span>08</span>
+                  <span class="app-card__plus" aria-hidden="true">+</span>
+                </div>
+                <div class="app-card__body">
+                  <h3 class="app-card__title">Прогрев перекрытий</h3>
+                  <p class="app-card__desc">
+                    Быстрое укрытие больших площадей монолитных плит перекрытия с минимальными затратами времени бригады.
+                  </p>
+                </div>
+                <div class="app-card__visual">
+                  <button
+                    type="button"
+                    class="app-card__link"
+                    data-open-modal="seo"
+                    data-task-name="Прогрев перекрытий"
+                    data-seo-slug="/progrev-perekrytij/"
+                    aria-label="Перейти к подбору: Прогрев перекрытий"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M4 12L12 4M12 4H5.5M12 4V10.5" stroke="currentColor" stroke-width="1.6" />
+                    </svg>
+                  </button>
+                  <div class="photo-slot">
+                    <img
+                      class="photo-slot__img"
+                      src="./assets/app-08-slabs.jpg"
+                      alt="Термомат, уложенный на монолитное бетонное перекрытие"
+                      loading="lazy"
+                    />
+                    <span class="photo-slot__slug">/progrev-perekrytij/</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 09 -->
+              <article class="app-card" data-app-group="monolith">
+                <div class="app-card__top">
+                  <span>09</span>
+                  <span class="app-card__plus" aria-hidden="true">+</span>
+                </div>
+                <div class="app-card__body">
+                  <h3 class="app-card__title">Прогрев лифтовых шахт</h3>
+                  <p class="app-card__desc">
+                    Стабильный электропрогрев вертикальных стен лифтовых ядер толщиной от 200 мм в сжатые суточные циклы.
+                  </p>
+                </div>
+                <div class="app-card__visual">
+                  <button
+                    type="button"
+                    class="app-card__link"
+                    data-open-modal="seo"
+                    data-task-name="Прогрев лифтовых шахт"
+                    data-seo-slug="/progrev-liftovyh-shaht/"
+                    aria-label="Перейти к подбору: Прогрев лифтовых шахт"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M4 12L12 4M12 4H5.5M12 4V10.5" stroke="currentColor" stroke-width="1.6" />
+                    </svg>
+                  </button>
+                  <div class="photo-slot">
+                    <img
+                      class="photo-slot__img"
+                      src="./assets/app-09-shafts.jpg"
+                      alt="Прогрев бетона внутри монолитной лифтовой шахты"
+                      loading="lazy"
+                    />
+                    <span class="photo-slot__slug">/progrev-liftovyh-shaht/</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 10 -->
+              <article class="app-card" data-app-group="ground-jbi">
+                <div class="app-card__top">
+                  <span>10</span>
+                  <span class="app-card__plus" aria-hidden="true">+</span>
+                </div>
+                <div class="app-card__body">
+                  <h3 class="app-card__title">Обогрев трубопроводов</h3>
+                  <p class="app-card__desc">
+                    Защита от промерзания и отогрев магистральных труб, запорной арматуры и технологических ёмкостей.
+                  </p>
+                </div>
+                <div class="app-card__visual">
+                  <button
+                    type="button"
+                    class="app-card__link"
+                    data-open-modal="seo"
+                    data-task-name="Обогрев трубопроводов"
+                    data-seo-slug="/obogrev-truboprovodov/"
+                    aria-label="Перейти к подбору: Обогрев трубопроводов"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M4 12L12 4M12 4H5.5M12 4V10.5" stroke="currentColor" stroke-width="1.6" />
+                    </svg>
+                  </button>
+                  <div class="photo-slot">
+                    <img
+                      class="photo-slot__img"
+                      src="./assets/app-10-pipes.jpg"
+                      alt="Магистральный стальной трубопровод в снегу"
+                      loading="lazy"
+                    />
+                    <span class="photo-slot__slug">/obogrev-truboprovodov/</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Связка с дальнейшими экранами ТЗ и уже одобренным калькулятором -->
+          <div class="concept-footer">
+            <div class="concept-footer__copy">
+              <p class="concept-footer__title">Далее в структуре сайта: кейсы объектов, экономика R70, каталог и калькулятор</p>
+              <p class="concept-footer__desc">
+                Концепт первых трёх экранов задаёт единую модульную сетку и стиль для всех 17 блоков сайта «Тентовъ» на платформе Flexbe.
+              </p>
+            </div>
+            <div class="concept-footer__actions">
+              <a
+                href="https://devinci192.github.io/tentov-calculator-demo/"
+                target="_blank"
+                rel="noopener"
+                class="btn btn--primary"
+              >
+                Открыть калькулятор (Экран №8)
+              </a>
+              <button type="button" class="btn btn--navy" data-open-modal="solution">
+                Запросить расчёт под объект
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Модальное окно короткой заявки (п. 18 ТЗ: телефон + согласие 152-ФЗ + связка с Битрикс24) -->
+    <div class="modal-backdrop" id="lead-modal-backdrop" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal__header">
+          <h2 class="modal__title" id="modal-title">Подобрать решение под объект</h2>
+          <button type="button" class="modal__close" id="modal-close" aria-label="Закрыть окно">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M4 4L14 14M14 4L4 14" stroke="currentColor" stroke-width="1.7" />
+            </svg>
+          </button>
+        </div>
+
+        <p class="modal__subtitle" id="modal-subtitle">
+          Инженер завода рассчитает количество термоматов и мощность под ваши условия.
+        </p>
+
+        <form id="lead-form" novalidate>
+          <div class="form-field">
+            <label class="form-field__label" for="lead-phone">Контактный телефон</label>
+            <input
+              class="form-field__input mono"
+              type="tel"
+              id="lead-phone"
+              name="phone"
+              placeholder="+7 (___) ___-__-__"
+              autocomplete="tel"
+              required
+            />
+          </div>
+
+          <label class="checkbox-row" for="lead-consent">
+            <input type="checkbox" id="lead-consent" name="consent" checked required />
+            <span>
+              Соглашаюсь на обработку персональных данных в соответствии с требованиями 152-ФЗ.
+            </span>
+          </label>
+
+          <p class="form-error" id="lead-error" hidden>
+            Введите полный номер телефона (+7 и 10 цифр) и подтвердите согласие 152-ФЗ.
+          </p>
+
+          <button type="submit" class="btn btn--primary" style="width: 100%">
+            Отправить заявку инженеру
+          </button>
+        </form>
+
+        <div class="payload-preview" id="lead-payload-box" hidden>
+          <p class="payload-preview__ok">Демо: пакет данных готов к отправке в CRM Битрикс24</p>
+          <pre id="lead-payload-json"></pre>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

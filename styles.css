@@ -1,0 +1,1193 @@
+/* hallmark: v2.0.0 | shape: Swiss-Industrial | theme: custom (Tentov B2B) | genre: modern-minimal | signature: isometric-mat-slab-and-layered-cross-section */
+/* critique: B2B factory first 3 screens built on architectural hairline grid, high-contrast navy technology block, zero AI glow */
+@import url('./tokens.css');
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: clip;
+  background-color: var(--bg-paper);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* ==========================================================================
+   TOPBAR (Fast access to Catalog, Prices & Calculator per TZ §3)
+   ========================================================================== */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: var(--bg-paper);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.topbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  min-height: 64px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.brand__logo-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.brand__logo-svg {
+  width: 118px;
+  height: 28px;
+}
+
+.brand__sub {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.nav__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem 0;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.nav__link:hover {
+  color: var(--text-primary);
+}
+
+.nav__link--calc {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.nav__badge {
+  display: inline-block;
+  padding: 0.1rem 0.42rem;
+  background-color: var(--accent);
+  color: var(--text-primary);
+  border-radius: 3px;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.topbar__phone {
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   BUTTONS & ARCHITECTURAL INDEXES (ASC Swiss Style)
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 48px;
+  padding: 0.75rem 1.35rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.btn:disabled,
+button:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn--primary {
+  background-color: var(--accent);
+  color: var(--text-primary);
+  border-color: var(--accent);
+}
+
+.btn--primary:hover {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.btn--outline {
+  background-color: transparent;
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.btn--outline:hover {
+  background-color: var(--bg-navy);
+  color: var(--text-on-navy);
+  border-color: var(--bg-navy);
+}
+
+.btn--navy {
+  background-color: var(--bg-navy);
+  color: var(--text-on-navy);
+  border-color: var(--bg-navy);
+}
+
+.btn--navy:hover {
+  background-color: var(--bg-navy-elevated);
+  border-color: var(--bg-navy-elevated);
+}
+
+.btn--compact {
+  min-height: 44px;
+  padding: 0.55rem 1rem;
+}
+
+.section-index {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+}
+
+.section-index__num {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.section-index__line {
+  width: 44px;
+  height: 1px;
+  background-color: var(--border-strong);
+}
+
+.section-index--on-navy {
+  color: var(--text-on-navy-muted);
+}
+
+.section-index--on-navy .section-index__num {
+  color: var(--accent);
+}
+
+.section-index--on-navy .section-index__line {
+  background-color: var(--border-on-navy-strong);
+}
+
+/* Two-tone architectural headings (inspired by ASC reference) */
+.heading-display {
+  margin: 0 0 1rem;
+  font-size: var(--fs-display);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.heading-display__muted {
+  display: block;
+  color: var(--text-muted);
+}
+
+.heading-section {
+  margin: 0 0 1rem;
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.heading-section__muted {
+  color: var(--text-muted);
+}
+
+.heading-section--on-navy {
+  color: var(--text-on-navy);
+}
+
+.heading-section--on-navy .heading-section__muted {
+  color: var(--text-on-navy-muted);
+}
+
+/* ==========================================================================
+   SCREEN 1 — HERO & 6 FACTORY ADVANTAGES
+   ========================================================================== */
+.hero {
+  position: relative;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 6.5fr) minmax(0, 5.5fr);
+  align-items: center;
+  gap: clamp(1.5rem, 3vw, 3rem);
+  padding: clamp(1.75rem, 3.2vw, 2.75rem) 0;
+}
+
+.hero__content {
+  min-width: 0;
+}
+
+.hero__lead {
+  margin: 0 0 1.65rem;
+  max-width: 54ch;
+  font-size: var(--fs-lead);
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+/* Architectural Media Frame (Ready for real factory/site photo or video) */
+.hero-frame {
+  position: relative;
+  background-color: var(--bg-navy);
+  color: var(--text-on-navy);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  min-width: 0;
+}
+
+.hero-frame__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 1rem;
+  background-color: var(--bg-navy-deep);
+  border-bottom: 1px solid var(--border-on-navy);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--text-on-navy-muted);
+}
+
+.hero-frame__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--text-on-navy);
+}
+
+.hero-frame__marker {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.hero-frame__stage {
+  position: relative;
+  aspect-ratio: 16 / 10.8;
+  background-color: var(--bg-navy);
+  color: var(--text-on-navy);
+  overflow: hidden;
+}
+
+.hero-frame__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 62%;
+}
+
+.hero-frame__reticle {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 -48px 56px var(--overlay-vignette);
+}
+
+.hero-frame__cross {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1;
+  color: var(--reticle-mark);
+}
+
+.hero-frame__cross--tl {
+  top: 12px;
+  left: 14px;
+}
+
+.hero-frame__cross--tr {
+  top: 12px;
+  right: 14px;
+}
+
+.hero-frame__cross--bl {
+  bottom: 12px;
+  left: 14px;
+}
+
+.hero-frame__cross--br {
+  bottom: 12px;
+  right: 14px;
+}
+
+.hero-frame__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 1rem;
+  background-color: var(--bg-navy-elevated);
+  border-top: 1px solid var(--border-on-navy);
+  font-size: var(--fs-xs);
+  color: var(--text-on-navy-muted);
+}
+
+.hero-frame__slot-note {
+  color: var(--text-on-navy);
+  font-weight: 500;
+}
+
+/* 6 Advantages Architectural Band (Dark Navy per ASC contrast rhythm) */
+.advantages-band {
+  background-color: var(--bg-navy);
+  color: var(--text-on-navy);
+  border-top: 1px solid var(--border-on-navy);
+}
+
+.advantages-band__grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.advantage-item {
+  position: relative;
+  padding: 1.15rem 1rem;
+  border-right: 1px solid var(--border-on-navy);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.advantage-item:first-child {
+  padding-left: 0;
+}
+
+.advantage-item:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+
+.advantage-item__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--accent);
+}
+
+.advantage-item__cross {
+  color: var(--text-on-navy-muted);
+}
+
+.advantage-item__title {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.32;
+  color: var(--text-on-navy);
+}
+
+/* ==========================================================================
+   SCREEN 2 — TECHNOLOGY & LAYERED CROSS-SECTION (Dark Navy Precision Block)
+   ========================================================================== */
+.tech-section {
+  background-color: var(--bg-navy-deep);
+  color: var(--text-on-navy);
+  padding: clamp(3.5rem, 6vw, 5.5rem) 0;
+  border-top: 1px solid var(--border-on-navy);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.tech-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2.25rem;
+}
+
+.tech-header__copy {
+  max-width: 620px;
+}
+
+.tech-header__desc {
+  margin: 0;
+  font-size: var(--fs-body);
+  color: var(--text-on-navy-muted);
+  line-height: 1.55;
+}
+
+.mode-switch {
+  display: inline-flex;
+  padding: 4px;
+  background-color: var(--bg-navy);
+  border: 1px solid var(--border-on-navy-strong);
+  border-radius: var(--radius-sm);
+}
+
+.mode-switch__btn {
+  min-height: 44px;
+  padding: 0.5rem 1.1rem;
+  background: transparent;
+  border: none;
+  border-radius: 3px;
+  color: var(--text-on-navy-muted);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.mode-switch__btn[aria-pressed='true'] {
+  background-color: var(--accent);
+  color: var(--text-primary);
+}
+
+.tech-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7.6fr) minmax(0, 4.4fr);
+  gap: 1.75rem;
+  align-items: stretch;
+}
+
+/* Cross-section diagram stage */
+.schematic-card {
+  background-color: var(--bg-navy);
+  color: var(--text-on-navy);
+  border: 1px solid var(--border-on-navy-strong);
+  border-radius: var(--radius-md);
+  padding: clamp(1rem, 2.2vw, 1.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.schematic-card__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-on-navy);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--text-on-navy-muted);
+}
+
+.schematic-card__mode-label {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.schematic-svg {
+  width: 100%;
+  height: auto;
+}
+
+.heat-arrow {
+  animation: heatPulse 2.4s var(--ease-out) infinite;
+}
+
+.heat-arrow--delay {
+  animation-delay: 0.8s;
+}
+
+@keyframes heatPulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(5px);
+  }
+}
+
+.schematic-legend {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-on-navy);
+}
+
+.legend-step {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.legend-step__num {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--accent);
+}
+
+.legend-step__text {
+  margin: 0;
+  font-size: var(--fs-xs);
+  line-height: 1.4;
+  color: var(--text-on-navy-muted);
+}
+
+/* Right Engineering Facts Column (ASC /02 right column style + 1 kWh ≈ 860 kcal) */
+.facts-panel {
+  background-color: var(--bg-navy);
+  color: var(--text-on-navy);
+  border: 1px solid var(--border-on-navy-strong);
+  border-radius: var(--radius-md);
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.energy-formula {
+  padding: 1.25rem;
+  background-color: var(--bg-navy-elevated);
+  border: 1px solid var(--border-on-navy-strong);
+  border-radius: var(--radius-sm);
+}
+
+.energy-formula__caption {
+  margin: 0 0 0.5rem;
+  font-size: var(--fs-xs);
+  color: var(--text-on-navy-muted);
+}
+
+.energy-formula__eq {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 0 0 0.55rem;
+  font-family: var(--font-mono);
+  font-size: clamp(1.35rem, 2.1vw, 1.75rem);
+  font-weight: 700;
+  color: var(--text-on-navy);
+}
+
+.energy-formula__accent {
+  color: var(--accent);
+}
+
+.energy-formula__note {
+  margin: 0;
+  font-size: var(--fs-small);
+  line-height: 1.45;
+  color: var(--text-on-navy-muted);
+}
+
+.fact-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.fact-row {
+  padding: 0.95rem 0;
+  border-top: 1px solid var(--border-on-navy);
+}
+
+.fact-row__title {
+  margin: 0 0 0.25rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-on-navy);
+}
+
+.fact-row__desc {
+  margin: 0;
+  font-size: var(--fs-small);
+  line-height: 1.45;
+  color: var(--text-on-navy-muted);
+}
+
+/* ==========================================================================
+   SCREEN 3 — 10 APPLICATION AREAS (ASC /03 Sticky Left + Modular Cards Grid)
+   ========================================================================== */
+.apps-section {
+  padding: clamp(3.5rem, 6vw, 5.5rem) 0;
+  background-color: var(--bg-paper);
+}
+
+.apps-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: clamp(1.75rem, 3vw, 2.75rem);
+  align-items: start;
+}
+
+.apps-sidebar {
+  position: sticky;
+  top: 88px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.apps-sidebar__desc {
+  margin: 0;
+  font-size: var(--fs-body);
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filter-chip {
+  min-height: 44px;
+  padding: 0.5rem 0.9rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.filter-chip:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.filter-chip[aria-pressed='true'] {
+  background-color: var(--bg-navy);
+  border-color: var(--bg-navy);
+  color: var(--text-on-navy);
+}
+
+.apps-sidebar__cta {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.apps-sidebar__seo-note {
+  margin: 0;
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+.apps-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--grid-gap);
+}
+
+.app-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.1rem;
+  min-width: 0;
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+
+.app-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--bg-navy);
+}
+
+.app-card[hidden] {
+  display: none;
+}
+
+.app-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+.app-card__plus {
+  font-size: 1rem;
+  line-height: 1;
+  color: var(--border-strong);
+}
+
+.app-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.app-card__title {
+  margin: 0;
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+
+.app-card__desc {
+  margin: 0;
+  font-size: var(--fs-small);
+  line-height: 1.48;
+  color: var(--text-secondary);
+}
+
+.app-card__visual {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: end;
+  gap: 1rem;
+  padding-top: 0.5rem;
+}
+
+.app-card__link {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-paper);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.app-card:hover .app-card__link,
+.app-card__link:hover {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+
+.photo-slot {
+  position: relative;
+  height: 112px;
+  background-color: var(--bg-navy);
+  color: var(--text-on-navy);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.photo-slot__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-slot__slug {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 0.16rem 0.45rem;
+  background-color: var(--overlay-badge);
+  color: var(--text-on-navy);
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+}
+
+/* Concept Continuation Bar (Bridge to Screen 4..8 & Live Calculator) */
+.concept-footer {
+  margin-top: 3rem;
+  padding: 1.5rem;
+  background-color: var(--bg-navy);
+  color: var(--text-on-navy);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.concept-footer__copy {
+  max-width: 640px;
+}
+
+.concept-footer__title {
+  margin: 0 0 0.25rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.concept-footer__desc {
+  margin: 0;
+  font-size: var(--fs-small);
+  color: var(--text-on-navy-muted);
+}
+
+.concept-footer__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* ==========================================================================
+   MODAL (Short B2B Lead Form + 152-FZ + Bitrix24 Payload Preview)
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background-color: var(--overlay-backdrop);
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal {
+  width: 100%;
+  max-width: 480px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 1.75rem;
+}
+
+.modal__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.modal__title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.modal__close {
+  width: 44px;
+  height: 44px;
+  margin: -0.5rem -0.5rem 0 0;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.modal__close:hover {
+  color: var(--text-primary);
+  background-color: var(--bg-paper);
+}
+
+.modal__subtitle {
+  margin: 0 0 1.25rem;
+  font-size: var(--fs-small);
+  color: var(--text-secondary);
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.form-field__label {
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.form-field__input {
+  min-height: 48px;
+  padding: 0.65rem 0.9rem;
+  background-color: var(--bg-paper);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 1rem;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  margin-bottom: 1.15rem;
+  font-size: var(--fs-xs);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.checkbox-row input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--bg-navy);
+  flex-shrink: 0;
+}
+
+.form-error {
+  margin: 0 0 0.85rem;
+  font-size: var(--fs-small);
+  color: var(--status-error);
+  font-weight: 500;
+}
+
+.payload-preview {
+  margin-top: 1rem;
+  padding: 0.9rem;
+  background-color: var(--bg-navy);
+  color: var(--text-on-navy);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  overflow-x: auto;
+}
+
+.payload-preview__ok {
+  margin: 0 0 0.4rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.payload-preview pre {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+/* ==========================================================================
+   RESPONSIVE & REDUCED MOTION
+   ========================================================================== */
+@media (max-width: 1080px) {
+  .nav {
+    display: none;
+  }
+
+  .nav.is-open {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    padding: 1rem var(--gutter);
+    background-color: var(--bg-surface);
+    border-bottom: 1px solid var(--border-strong);
+    gap: 0.5rem;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .hero__grid,
+  .tech-grid,
+  .apps-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .advantages-band__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .advantage-item {
+    border-bottom: 1px solid var(--border-on-navy);
+    padding: 1rem;
+  }
+
+  .advantage-item:first-child {
+    padding-left: 1rem;
+  }
+
+  .apps-sidebar {
+    position: static;
+  }
+}
+
+@media (max-width: 680px) {
+  .topbar__phone {
+    display: none;
+  }
+
+  .advantages-band__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .apps-grid,
+  .schematic-legend {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero__actions .btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
